@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 import pytest
+
 from fault_trairupya.belnap_ci import (
     BOTH,
     FALSE,

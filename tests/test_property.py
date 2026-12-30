@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
 from fault_trairupya.belnap_ci import (
     BOTH,
     FALSE,
@@ -24,8 +27,9 @@ from fault_trairupya.trairupya_fault import (
     prove_fault_localization,
     synthesize_conjunctive_signs,
 )
-from hypothesis import given, settings
-from hypothesis import strategies as st
+
+settings.register_profile("no_db", database=None, deadline=None)
+settings.load_profile("no_db")
 
 
 def test_exhaustive_64_belnap_bilattice_laws_and_rust_parity() -> None:
@@ -97,7 +101,7 @@ def _trace_corpus_strategy(draw: st.DrawFn) -> dict[str, Any]:
     }
 
 
-@settings(max_examples=50, deadline=None)
+@settings(max_examples=50, deadline=None, database=None)
 @given(corpus=_trace_corpus_strategy())
 def test_property_trairupya_zero_vipaksa_invariant_and_rust_parity(
     corpus: dict[str, Any],
@@ -122,7 +126,7 @@ def test_property_trairupya_zero_vipaksa_invariant_and_rust_parity(
             }
 
 
-@settings(max_examples=40, deadline=None)
+@settings(max_examples=40, deadline=None, database=None)
 @given(corpus=_trace_corpus_strategy())
 def test_property_conjunctive_synth_rust_parity_and_minimality(corpus: dict[str, Any]) -> None:
     syn_r = synthesize_conjunctive_signs(corpus, use_rust=True)
@@ -136,7 +140,7 @@ def test_property_conjunctive_synth_rust_parity_and_minimality(corpus: dict[str,
         assert item["vipaksa_hits"] == 0
 
 
-@settings(max_examples=40, deadline=None)
+@settings(max_examples=40, deadline=None, database=None)
 @given(
     obs_specs=st.lists(
         st.tuples(
@@ -173,7 +177,7 @@ def test_property_belnap_order_independence_explosion_isolation_and_rust_parity(
     assert len(res_r["packed_words_hex"]) == 2
 
 
-@settings(max_examples=35, deadline=None)
+@settings(max_examples=35, deadline=None, database=None)
 @given(
     edge_pairs=st.lists(
         st.tuples(st.integers(min_value=0, max_value=4), st.integers(min_value=1, max_value=5)),

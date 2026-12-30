@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 import pytest
+
 from fault_trairupya.build_provenance import verify_patch_provenance_cut
 from fault_trairupya.contracts import (
     MAX_STDIN_BYTES,
