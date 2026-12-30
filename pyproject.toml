@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel>=0.44.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fault-trairupya"
+version = "0.1.0"
+description = "Zero-dependency Python and Pure Safe Rust deductive debugging & CI prover: Dharmakirti Trairupya necessary-sign fault localization, Belnap-Dunn 4-valued flaky-CI bilattice, and AI-patch double-run provenance cut verifier."
+readme = "README.md"
+authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = [
+    "ai-coding",
+    "automated-debugging",
+    "ci-cd",
+    "deterministic",
+    "fault-localization",
+    "flaky-tests",
+    "mcp",
+    "model-context-protocol",
+    "paraconsistent-logic",
+    "python",
+    "reproducible-builds",
+    "rust",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Testing",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.11.0",
+    "mypy>=1.14.0",
+    "bandit>=1.7.0",
+    "build>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/fault-trairupya"
+Documentation = "https://github.com/skupriienko/fault-trairupya#readme"
+Repository = "https://github.com/skupriienko/fault-trairupya.git"
+Issues = "https://github.com/skupriienko/fault-trairupya/issues"
+
+[project.scripts]
+fault-trairupya = "fault_trairupya.cli:main"
+fault-trairupya-mcp = "fault_trairupya.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fault_trairupya = ["py.typed", "_bin/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-W error"
+pythonpath = ["src"]
+markers = ["fuzz_long: long-running fuzzing"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

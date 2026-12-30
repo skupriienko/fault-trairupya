@@ -1,0 +1,21 @@
+{
+  "name": "fault-trairupya",
+  "description": "Zero-dependency Python and Pure Safe Rust deductive debugging & CI prover: Dharmakirti Trairupya necessary-sign fault localization, Belnap-Dunn 4-valued flaky-CI bilattice, and AI-patch double-run provenance cut verifier.",
+  "topics": [
+    "ai-coding",
+    "automated-debugging",
+    "ci-cd",
+    "deterministic",
+    "fault-localization",
+    "flaky-tests",
+    "mcp",
+    "model-context-protocol",
+    "paraconsistent-logic",
+    "python",
+    "reproducible-builds",
+    "rust",
+    "zero-dependency"
+  ],
+  "license": "Apache-2.0",
+  "version": "0.1.0"
+}

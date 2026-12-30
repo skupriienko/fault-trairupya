@@ -1,0 +1,12 @@
+[package]
+name = "fault-trairupya-worker"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Serhii Kupriienko <61395455+skupriienko@users.noreply.github.com>"]
+repository = "https://github.com/skupriienko/fault-trairupya"
+description = "Pure Safe Rust Dharmakirti Trairupya fault-localization, Belnap-Dunn 4-valued CI bilattice, and patch provenance cut worker."
+keywords = ["debugging", "fault-localization", "paraconsistent", "reproducible", "mcp"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
